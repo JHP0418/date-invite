@@ -29,6 +29,7 @@ main{width:min(560px,100%);display:grid;gap:22px;justify-items:center;text-align
 h1{font:400 clamp(30px,7vw,44px)/1.1 Jua,sans-serif;margin:6px 0 14px;text-wrap:balance}
 h1 em{font-style:normal;color:var(--accent)}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}
+.warn{margin:14px 0 0;font:18px Jua,sans-serif;color:var(--accent);rotate:-2deg;width:max-content;max-width:100%}
 dt{color:var(--soft)}dd{margin:0;white-space:nowrap}
 .stub{border-left:2px dashed #e3b4bb;padding:18px 10px;display:grid;place-items:center;gap:6px;font-family:Jua,sans-serif;color:var(--ink)}
 .stub b{font-size:34px;line-height:1}.stub small{font:13px "Gowun Dodum",sans-serif;color:var(--soft)}
@@ -68,6 +69,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
         <dt>장소</dt><dd>CGV 왕십리</dd>
         <dt>관객</dt><dd>신예원 님 + 나</dd>
       </dl>
+      <p class="warn">※ 주의: 절대 싫다고 하지 마! 😤</p>
     </div>
     <div class="stub" aria-hidden="true">
       <svg viewBox="0 0 32 32"><path fill="#ff3d7f" d="M16 28S3 20 3 11.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 13 3.5C29 20 16 28 16 28z"/></svg>
@@ -79,7 +81,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
   <div class="row">
     <button id="yes" type="button">응, 좋아!</button>
-    <button id="no" type="button">싫어</button>
+    <button id="no" type="button">흥</button>
   </div>
   <p class="msg" id="msg" aria-live="polite"></p>
 
