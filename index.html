@@ -40,7 +40,7 @@ dt{color:var(--soft)}dd{margin:0;white-space:nowrap}
 button{font:20px Jua,sans-serif;border:0;border-radius:999px;padding:12px 30px;min-height:48px;cursor:pointer;transition:transform .15s}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #yes{background:var(--accent);color:var(--on);box-shadow:0 8px 20px rgba(255,61,127,.45)}
-#no{background:#fff;color:var(--ink);position:relative}
+#no{background:#fff;color:#d10f3f;border:3px solid #d10f3f;font-size:23px;letter-spacing:.02em;position:relative}
 #no.run{position:fixed;transition:left .25s,top .25s,transform .25s;z-index:5}
 .msg{color:#fff;font-size:16px;min-height:26px;margin:0;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .after{display:none;gap:14px;justify-items:center;color:#fff}
@@ -81,7 +81,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
   <div class="row">
     <button id="yes" type="button">응, 좋아!</button>
-    <button id="no" type="button">흥</button>
+    <button id="no" type="button">싫어!</button>
   </div>
   <p class="msg" id="msg" aria-live="polite"></p>
 
@@ -98,7 +98,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 {
   const yes = document.getElementById('yes'), no = document.getElementById('no');
   const msg = document.getElementById('msg'), ticket = document.getElementById('ticket');
-  const lines = ['정말? 🥺', '다시 생각해봐…', '팝콘도 사줄게!', '캐러멜 반반으로!', '버튼이 도망가는데?', '그냥 "응" 누르자 ㅎㅎ', '예원아 제발 🙏'];
+  const lines = ['흥', '나 삐졌어', '너랑 안 놀아'];
   let tries = 0;
 
   const flee = e => {
