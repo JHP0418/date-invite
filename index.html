@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>예원아, 영화 볼래?</title>
-<meta name="claude:search" content="A playful movie-date invitation shaped like a cinema ticket. The reader answers yes or no; the no button runs away and shrinks while yes grows. Saying yes stamps the ticket, lets them pick a showtime and copy a reply. Also known as a 'will you go out with me' prank page.">
+<meta name="claude:search" content="A playful movie-date invitation shaped like a cinema ticket. The reader answers yes or no; the no button runs away and shrinks while yes grows. Saying yes stamps the ticket and shows a happy message. Also known as a 'will you go out with me' prank page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -53,11 +53,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ok~.after{display:grid}
 .ok~.row,.ok~.msg{display:none}
 .after h2{font:400 clamp(26px,6vw,34px)/1.15 Jua,sans-serif;margin:0}
-.times{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.times button{font-size:17px;padding:10px 18px;background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.6)}
-.times button[aria-pressed=true]{background:#fff;color:var(--accent);border-color:#fff}
-#copy{background:#fff;color:var(--accent)}
-#copied{font-size:14px;margin:0;min-height:22px}
 .heart{position:fixed;top:-40px;pointer-events:none;animation:fall linear forwards;z-index:9}
 @keyframes fall{to{transform:translateY(110vh) rotate(var(--r))}}
 @media(max-width:600px){.ticket{grid-template-columns:minmax(0,1fr) 92px}.ticket::before,.ticket::after{right:80px}.stamp{right:100px;font-size:22px}.stub b{font-size:26px}.body{padding:22px 16px}}
@@ -97,10 +92,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
   <section class="after" aria-live="polite">
     <h2>야호! 예원이랑 데이트다 💕</h2>
-    <p style="margin:0">몇 시 영화가 좋아?</p>
-    <div class="times" id="times"></div>
-    <button id="copy" type="button">답장 문구 복사하기</button>
-    <p id="copied"></p>
   </section>
 </main>
 
@@ -161,23 +152,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     ticket.classList.add('ok');
     no.remove();
     hearts();
-  });
-
-  const slots = ['오후 2시', '오후 5시', '저녁 7시 30분', '밤 9시'];
-  let pick = '';
-  const times = document.getElementById('times');
-  times.innerHTML = slots.map(s => `<button type="button" aria-pressed="false">${s}</button>`).join('');
-  times.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    times.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    pick = b.textContent;
-  });
-
-  const copied = document.getElementById('copied');
-  document.getElementById('copy').addEventListener('click', async () => {
-    const text = `좋아! 12월 18일 ${pick ? pick + '에 ' : ''}CGV 왕십리에서 영화 보자 💕`;
-    try { await navigator.clipboard.writeText(text); copied.textContent = '복사 완료! 카톡에 붙여넣어서 보내줘 😊'; }
-    catch { copied.textContent = text; }
   });
 }
 </script>
