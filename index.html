@@ -20,6 +20,7 @@ LAYOUT: one centred object on one screen; buttons under the ticket; no button es
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:repeating-linear-gradient(90deg,var(--curtain) 0 28px,var(--bg) 28px 70px,var(--curtain) 70px 84px);color:var(--ink);font:17px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow:hidden;display:grid;place-items:center;padding:16px}
+#yt{position:fixed;left:-9999px;top:0;width:200px;height:200px}
 main[hidden],#intro[hidden]{display:none}
 #intro{width:min(560px,100%);display:grid;gap:28px;justify-items:center;text-align:center;color:#fff}
 #line{font:400 clamp(30px,7vw,46px)/1.25 Jua,sans-serif;margin:0;text-wrap:balance;text-shadow:0 2px 6px rgba(0,0,0,.35);animation:in .5s ease both}
@@ -95,8 +96,25 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   </section>
 </main>
 
+<div id="yt"></div>
 <script>
 {
+  // ponytail: streams from YouTube embed instead of hosting the mp3 (copyright); iOS Safari may still block sound
+  let player, ready = false, want = false;
+  window.onYouTubeIframeAPIReady = () => {
+    player = new YT.Player('yt', {
+      videoId: 'x3JGBkY6W3U',
+      playerVars: { loop: 1, playlist: 'x3JGBkY6W3U', playsinline: 1, controls: 0 },
+      events: { onReady: () => { ready = true; if (want) player.playVideo(); } }
+    });
+  };
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+  const startMusic = () => { want = true; if (ready) { player.unMute(); player.setVolume(70); player.playVideo(); } };
+  document.addEventListener('pointerdown', startMusic, { once: true });
+  document.addEventListener('keydown', startMusic, { once: true });
+
   const steps = ['예원아 안녕', '나 이제 그만 미워하라고<br>한번 준비해봤어.', '혹시..'];
   let step = 0;
   const line = document.getElementById('line'), intro = document.getElementById('intro');
